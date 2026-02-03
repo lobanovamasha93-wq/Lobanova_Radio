@@ -1,0 +1,95 @@
+package ru.netology;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class RadioTest {
+
+    @Test
+    public void testNext_From0To1() {
+        Radio radio = new Radio();
+        radio.next();
+        assertEquals(1, radio.getCurrentStation());
+    }
+
+    @Test
+    public void testNext_From9To0() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(9);
+        radio.next();
+        assertEquals(0, radio.getCurrentStation());
+    }
+
+    @Test
+    public void testPrev_From1To0() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(1);
+        radio.prev();
+        assertEquals(0, radio.getCurrentStation());
+    }
+
+    @Test
+    public void testPrev_From0To9() {
+        Radio radio = new Radio();
+        radio.prev();
+        assertEquals(9, radio.getCurrentStation());
+    }
+
+    @Test
+    public void testSetCurrentStation_Valid() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(5);
+        assertEquals(5, radio.getCurrentStation());
+    }
+
+    @Test
+    public void testSetCurrentStation_OutOfRangeLow() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(-1);
+        assertEquals(0, radio.getCurrentStation()); // остаётся по умолчанию
+    }
+
+    @Test
+    public void testSetCurrentStation_OutOfRangeHigh() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(10);
+        assertEquals(0, radio.getCurrentStation()); // остаётся по умолчанию
+    }
+
+    @Test
+    public void testIncreaseVolume_BelowMax() {
+        Radio radio = new Radio();
+        radio.increaseVolume();
+        assertEquals(1, radio.getCurrentVolume());
+    }
+
+    @Test
+    public void testIncreaseVolume_AtMax() {
+        Radio radio = new Radio();
+        radio.setCurrentVolume(100);
+        radio.increaseVolume();
+        assertEquals(100, radio.getCurrentVolume());
+    }
+
+    @Test
+    public void testDecreaseVolume_AboveMin() {
+        Radio radio = new Radio();
+        radio.setCurrentVolume(1);
+        radio.decreaseVolume();
+        assertEquals(0, radio.getCurrentVolume());
+    }
+
+    @Test
+    public void testDecreaseVolume_AtMin() {
+        Radio radio = new Radio();
+        radio.decreaseVolume();
+        assertEquals(0, radio.getCurrentVolume());
+    }
+
+    @Test
+    public void testInitialValues() {
+        Radio radio = new Radio();
+        assertEquals(0, radio.getCurrentStation());
+        assertEquals(0, radio.getCurrentVolume());
+    }
+}
