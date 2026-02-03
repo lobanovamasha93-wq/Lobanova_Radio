@@ -92,4 +92,43 @@ public class RadioTest {
         assertEquals(0, radio.getCurrentStation());
         assertEquals(0, radio.getCurrentVolume());
     }
+
+    @Test
+    public void testSetCurrentVolume_WithinRange() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(0);
+        assertEquals(0, radio.getCurrentVolume());
+
+        radio.setCurrentVolume(50);
+        assertEquals(50, radio.getCurrentVolume());
+
+        radio.setCurrentVolume(100);
+        assertEquals(100, radio.getCurrentVolume());
+    }
+
+    @Test
+    public void testSetCurrentVolume_BelowMin() {
+        Radio radio = new Radio();
+        radio.setCurrentVolume(50);
+
+        radio.setCurrentVolume(-1);
+        assertEquals(50, radio.getCurrentVolume());
+
+        // Ещё один тест с другим значением ниже 0
+        radio.setCurrentVolume(-50);
+        assertEquals(50, radio.getCurrentVolume());
+    }
+
+    @Test
+    public void testSetCurrentVolume_AboveMax() {
+        Radio radio = new Radio();
+        radio.setCurrentVolume(50);
+
+        radio.setCurrentVolume(101);
+        assertEquals(50, radio.getCurrentVolume());
+
+        radio.setCurrentVolume(200);
+        assertEquals(50, radio.getCurrentVolume());
+    }
 }
