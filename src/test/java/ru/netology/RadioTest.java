@@ -131,4 +131,56 @@ public class RadioTest {
         radio.setCurrentVolume(200);
         assertEquals(50, radio.getCurrentVolume());
     }
+    @Test
+    public void testConstructorWithStationCount() {
+        Radio radio = new Radio(5);
+        assertEquals(5, radio.stationCount);
+    }
+
+    @Test
+    public void testDefaultConstructor() {
+        Radio radio = new Radio();
+        assertEquals(10, radio.stationCount);
+    }
+
+    @Test
+    public void testNextWithCustomStationCount() {
+        Radio radio = new Radio(5); // 5 станций (номера 0–4)
+        radio.setCurrentStation(4); // последняя станция
+        radio.next();
+        assertEquals(0, radio.getCurrentStation()); // должна перейти на 0
+    }
+
+    @Test
+    public void testPrevWithCustomStationCount() {
+        Radio radio = new Radio(5); // 5 станций (номера 0–4)
+        radio.setCurrentStation(0); // первая станция
+        radio.prev();
+        assertEquals(4, radio.getCurrentStation()); // должна перейти на 4
+    }
+
+    @Test
+    public void testSetCurrentStationWithinBounds() {
+        Radio radio = new Radio(5);
+        radio.setCurrentStation(3);
+        assertEquals(3, radio.getCurrentStation());
+    }
+
+    @Test
+    public void testSetCurrentStationOutOfBoundsHigh() {
+        Radio radio = new Radio(5);
+        radio.setCurrentStation(10); // вне диапазона
+        assertEquals(0, radio.getCurrentStation()); // не должно измениться
+    }
+
+    @Test
+    public void testSetCurrentStationOutOfBoundsLow() {
+        Radio radio = new Radio(5);
+        radio.setCurrentStation(-1); // вне диапазона
+        assertEquals(0, radio.getCurrentStation()); // не должно измениться
+    }
+
+
 }
+
+
